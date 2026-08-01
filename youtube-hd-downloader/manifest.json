@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube HD Downloader",
+  "version": "1.0.0",
+  "description": "Download high-quality YouTube videos (video + audio streams). For content you own or have permission to download.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://*.googlevideo.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Download YouTube video"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
